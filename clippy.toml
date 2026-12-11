@@ -1,0 +1,1 @@
+doc-valid-idents = ["SetupAPI", "IORegistry", "IOKit", "DisplayID", "CoreGraphics", "RetroArch", "BetterDisplay", "PnP", ".."]

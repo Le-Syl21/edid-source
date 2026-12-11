@@ -1,0 +1,29 @@
+[package]
+name = "edid-source"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MPL-2.0"
+description = "Read the raw EDID of every connected display on Linux, Windows and macOS. Decoding is left to a parser such as piaf."
+repository = "https://github.com/Le-Syl21/edid-source"
+keywords = ["edid", "display", "monitor", "displayid"]
+categories = ["hardware-support", "os"]
+readme = "README.md"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_System_Registry",
+    "Win32_Graphics_Gdi",
+] }
+
+[dev-dependencies]
+piaf = "0.9"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
