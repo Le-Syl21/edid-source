@@ -46,10 +46,14 @@ Things worth knowing:
 
 - Linux: unit tests on a fake sysfs tree. The same sysfs reading has run
   for months in PinReady on a cabinet with DisplayPort, HDMI and DVI panels.
-- Windows 11: four virtual displays (Virtual Display Driver), read and
-  matched to `\\.\DISPLAY2`…`\\.\DISPLAY5`.
-- macOS: builds and runs in CI on Intel and Apple silicon runners; not yet
-  checked against a real external monitor.
+- Windows 11 VM: four virtual displays (Virtual Display Driver), read and
+  matched to `\\.\DISPLAY2`…`\\.\DISPLAY5`. GitHub's Windows runner: its
+  Hyper-V monitor, matched to `\\.\DISPLAY1`.
+- macOS Intel (GitHub runner): the virtual display's EDID through
+  `IODisplayEDID`, matched to its `CGDirectDisplayID`.
+- macOS Apple silicon: builds and runs on the GitHub runner, which has no
+  external display; the `IOAVServiceCopyEDID` path is not yet checked
+  against a real monitor.
 
 ## License
 
